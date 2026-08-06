@@ -1,4 +1,4 @@
-project(darling-bzip2)
+project(osxie-bzip2)
 
 cmake_minimum_required(VERSION 3.13)
 enable_language(C ASM)
@@ -25,34 +25,34 @@ set(bzip2_sources
 )
 
 if (TARGET_x86_64)
-	add_darling_object_library(bz264 bzip2/x86_64/crc32vec.S)
+	add_osxie_object_library(bz264 bzip2/x86_64/crc32vec.S)
 	set_target_properties(bz264 PROPERTIES COMPILE_FLAGS "-arch x86_64")
 else (TARGET_x86_64)
-	add_darling_object_library(bz264 empty.c)
+	add_osxie_object_library(bz264 empty.c)
 endif (TARGET_x86_64)
 
 set(DYLIB_INSTALL_NAME "/usr/lib/libbz2.1.0.dylib")
 set(DYLIB_COMPAT_VERSION "1.0.0")
 set(DYLIB_CURRENT_VERSION "1.0.5")
 
-add_darling_library(bz2 SHARED ${bzip2_sources} $<TARGET_OBJECTS:bz264>)
+add_osxie_library(bz2 SHARED ${bzip2_sources} $<TARGET_OBJECTS:bz264>)
 make_fat(bz2)
 target_link_libraries(bz2 system)
 set_target_properties(bz2 PROPERTIES OUTPUT_NAME "bz2.1.0")
-install(TARGETS bz2 DESTINATION libexec/darling/usr/lib)
-InstallSymlink("libbz2.1.0.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libbz2.dylib")
-InstallSymlink("libbz2.1.0.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/lib/libbz2.1.0.5.dylib")
+install(TARGETS bz2 DESTINATION libexec/osxie/usr/lib)
+InstallSymlink("libbz2.1.0.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/lib/libbz2.dylib")
+InstallSymlink("libbz2.1.0.dylib" "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/lib/libbz2.1.0.5.dylib")
 
 if (NOT DARLING_NO_EXECUTABLES)
-	include(darling_exe)
+	include(osxie_exe)
 	include(InstallSymlink)
 
-	add_darling_executable(bzip2 bzip2/bzip2.c)
+	add_osxie_executable(bzip2 bzip2/bzip2.c)
 	target_link_libraries(bzip2 bz2)
 
-	install(TARGETS bzip2 DESTINATION libexec/darling/bin)
-	InstallSymlink(bzip2 "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/bzcat")
-	InstallSymlink(bzip2 "${CMAKE_INSTALL_PREFIX}/libexec/darling/usr/bin/bunzip2")
+	install(TARGETS bzip2 DESTINATION libexec/osxie/bin)
+	InstallSymlink(bzip2 "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/bin/bzcat")
+	InstallSymlink(bzip2 "${CMAKE_INSTALL_PREFIX}/libexec/osxie/usr/bin/bunzip2")
 endif (NOT DARLING_NO_EXECUTABLES)
 
 set(man1
@@ -62,4 +62,4 @@ set(man1
 	bzip2/bzmore.1
 )
 
-install(FILES ${man1} DESTINATION libexec/darling/usr/share/man/man1)
+install(FILES ${man1} DESTINATION libexec/osxie/usr/share/man/man1)
